@@ -3,80 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Future Track Coaching | Portal</title>
+    <title>Future Track Coaching</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#060A12',
-                    }
-                }
-            }
-        };
-    </script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-darkBg text-white min-h-screen font-sans selection:bg-blue-500 selection:text-white flex flex-col justify-between">
+<body class="min-h-screen flex flex-col justify-between antialiased">
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#060A12]/80 border-b border-white/10 px-6 py-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="loadPage('home')">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-lg shadow-lg shadow-blue-500/20">FT</div>
+    <!-- Top Bar: Brand + Day/Night Toggle + Right-Corner Menu -->
+    <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface)] backdrop-blur-xl px-4 sm:px-6 py-3.5">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left">
+                <div class="w-10 h-10 rounded-2xl btn-warm flex items-center justify-center text-base shadow-md">FT</div>
                 <div>
-                    <h1 class="font-bold text-lg tracking-tight">Future Track</h1>
-                    <p class="text-xs text-gray-400">Subhash Nagar, New Delhi</p>
+                    <span class="block font-extrabold text-base sm:text-lg leading-tight">Future Track</span>
+                    <span class="block text-[11px] text-[var(--text-muted)]">Subhash Nagar, Delhi</span>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 relative">
+                <button type="button" id="theme-toggle-btn" onclick="toggleDayNightTheme()"
+                        class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] bg-[var(--surface-solid)] hover:opacity-90 transition">
+                    ☀️ Day
+                </button>
+
+                <button type="button" id="menu-drawer-btn" onclick="toggleRightMenu()" aria-label="Open menu"
+                        class="px-3 py-2 rounded-xl text-sm font-bold border border-[var(--border-subtle)] bg-[var(--surface-solid)] hover:opacity-90 transition">
+                    ☰
+                </button>
+
+                <!-- Right-Corner Menu -->
+                <div id="right-corner-menu"
+                     class="hidden absolute right-0 top-12 w-56 rounded-2xl p-2 panel-card z-50 space-y-1">
+                    <button type="button" onclick="navigateAndCloseMenu('home')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-white/10 transition">🏠 Home</button>
+                    <button type="button" onclick="navigateAndCloseMenu('material')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-white/10 transition">📚 Study Vault</button>
+                    <button type="button" onclick="navigateAndCloseMenu('quiz')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-white/10 transition">✍️ Quizzes</button>
+                    <button type="button" onclick="navigateAndCloseMenu('test')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium hover:bg-white/10 transition">📅 Test Series</button>
+                    <div class="border-t border-[var(--border-subtle)] my-1"></div>
+                    <button type="button" onclick="navigateAndCloseMenu('ftadmin')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-amber-400 hover:bg-white/10 transition">🔐 Admin Console</button>
                 </div>
             </div>
-
-            <nav class="hidden md:flex gap-2">
-                <button type="button" onclick="loadPage('home')" class="px-4 py-2 rounded-xl text-sm font-medium hover:bg-white/5 transition">Home</button>
-                <button type="button" onclick="loadPage('material')" class="px-4 py-2 rounded-xl text-sm font-medium hover:bg-white/5 transition">Study Vault</button>
-                <button type="button" onclick="loadPage('quiz')" class="px-4 py-2 rounded-xl text-sm font-medium hover:bg-white/5 transition">Quizzes</button>
-                <button type="button" onclick="loadPage('test')" class="px-4 py-2 rounded-xl text-sm font-medium hover:bg-white/5 transition">Test Series</button>
-            </nav>
         </div>
     </header>
 
-    <!-- Class Selector Bar (All & 8th to 12th) -->
-    <div class="max-w-6xl mx-auto px-6 pt-4 w-full">
-        <div class="glass-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-blue-300 tracking-wide">🎓 Active Class:</span>
-            <div id="class-selector-group" class="flex flex-wrap gap-1.5">
-                <button type="button" data-class="All" onclick="setActiveClass('All')" class="class-pill px-3 py-1 rounded-xl text-xs font-medium border border-white/10 text-gray-300 hover:bg-white/10 transition">All</button>
-                <button type="button" data-class="8th" onclick="setActiveClass('8th')" class="class-pill px-3 py-1 rounded-xl text-xs font-medium border border-white/10 text-gray-300 hover:bg-white/10 transition">8th</button>
-                <button type="button" data-class="9th" onclick="setActiveClass('9th')" class="class-pill px-3 py-1 rounded-xl text-xs font-medium border border-white/10 text-gray-300 hover:bg-white/10 transition">9th</button>
-                <button type="button" data-class="10th" onclick="setActiveClass('10th')" class="class-pill px-3 py-1 rounded-xl text-xs font-medium border border-white/10 text-gray-300 hover:bg-white/10 transition">10th</button>
-                <button type="button" data-class="11th" onclick="setActiveClass('11th')" class="class-pill px-3 py-1 rounded-xl text-xs font-medium border border-white/10 text-gray-300 hover:bg-white/10 transition">11th</button>
-                <button type="button" data-class="12th" onclick="setActiveClass('12th')" class="class-pill px-3 py-1 rounded-xl text-xs font-medium border border-white/10 text-gray-300 hover:bg-white/10 transition">12th</button>
+    <!-- Class Filter Strip -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 w-full">
+        <div class="panel-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[var(--text-muted)]">Class View:</span>
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-class="All" onclick="selectStudentClass('All')" class="class-chip px-3 py-1 rounded-xl text-xs border border-[var(--border-subtle)]">All</button>
+                <button type="button" data-class="8th" onclick="selectStudentClass('8th')" class="class-chip px-3 py-1 rounded-xl text-xs border border-[var(--border-subtle)]">8th</button>
+                <button type="button" data-class="9th" onclick="selectStudentClass('9th')" class="class-chip px-3 py-1 rounded-xl text-xs border border-[var(--border-subtle)]">9th</button>
+                <button type="button" data-class="10th" onclick="selectStudentClass('10th')" class="class-chip px-3 py-1 rounded-xl text-xs border border-[var(--border-subtle)]">10th</button>
+                <button type="button" data-class="11th" onclick="selectStudentClass('11th')" class="class-chip px-3 py-1 rounded-xl text-xs border border-[var(--border-subtle)]">11th</button>
+                <button type="button" data-class="12th" onclick="selectStudentClass('12th')" class="class-chip px-3 py-1 rounded-xl text-xs border border-[var(--border-subtle)]">12th</button>
             </div>
         </div>
     </div>
 
-    <!-- Main Dynamic Content Container -->
-    <main id="app" class="max-w-6xl mx-auto p-6 w-full flex-grow">
-        <div class="glass-card p-8 rounded-3xl text-center text-gray-400 text-sm">
-            Loading portal...
-        </div>
+    <!-- Main Dynamic View -->
+    <main id="app" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow anim-enter">
+        <div class="panel-card p-8 rounded-3xl text-center text-sm text-[var(--text-muted)]">Loading...</div>
     </main>
 
-    <!-- Mobile Navigation Bar -->
-    <div class="md:hidden sticky bottom-0 backdrop-blur-2xl bg-[#060A12]/90 border-t border-white/10 p-3 flex justify-around z-50">
-        <button type="button" onclick="loadPage('home')" class="text-xs flex flex-col items-center gap-1 text-gray-300">🏠 Home</button>
-        <button type="button" onclick="loadPage('material')" class="text-xs flex flex-col items-center gap-1 text-gray-300">📚 Vault</button>
-        <button type="button" onclick="loadPage('quiz')" class="text-xs flex flex-col items-center gap-1 text-gray-300">✍️ Quiz</button>
-        <button type="button" onclick="loadPage('test')" class="text-xs flex flex-col items-center gap-1 text-gray-300">📅 Tests</button>
-    </div>
-
-    <!-- Load Neon driver into window.neon before app scripts -->
+    <!-- Load Neon driver + Focused Scripts -->
     <script type="module">
         import { neon } from "https://esm.sh/@neondatabase/serverless@0.10.4";
         window.neon = { neon };
         window.dispatchEvent(new Event("neonReady"));
     </script>
     <script src="db-config.js"></script>
-    <script src="script.js"></script>
+    <script src="app-core.js"></script>
+    <script src="app-home.js"></script>
+    <script src="app-materials.js"></script>
+    <script src="app-quizzes.js"></script>
+    <script src="app-tests.js"></script>
+    <script src="app-admin.js"></script>
 </body>
 </html>
